@@ -524,7 +524,9 @@ bool ImGui_ImplVulkan_CreateFontsTexture(VkCommandBuffer command_buffer)
     unsigned char* pixels;
     int width, height;
     io.Fonts->GetTexDataAsRGBA32(&pixels, &width, &height);
-    size_t upload_size = width * height * 4 * sizeof(char);
+    if (!pixels || width <= 0 || height <= 0 || (size_t)width > (size_t)-1 / 4 / (size_t)height)
+        return false;
+    size_t upload_size = (size_t)width * (size_t)height * 4;
 
     VkResult err;
 
